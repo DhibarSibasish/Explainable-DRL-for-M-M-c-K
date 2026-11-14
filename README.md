@@ -128,20 +128,6 @@ Every number quoted in the text of Section 6 is computed in `collect.py` and ins
 
 ## Citation
 
-If you use this code, please cite the paper:
-
-```bibtex
-@article{dhibar_xdrl_admission,
-  author  = {Dhibar, Sibasish},
-  title   = {Explainable Deep Reinforcement Learning for Admission Control in {M/M/c/K} Queueing Systems},
-  journal = {Asia-Pacific Journal of Operational Research},
-  note    = {Under review},
-  year    = {2026}
-}
-```
-
-Archived release: [Zenodo DOI to be added]
-
 ## License
 
 [Choose a license, e.g. MIT, and add a `LICENSE` file.]
