@@ -1,0 +1,35 @@
+S0_train
+  DQN 5 reps 46.12±0.15 | 10 reps 46.21±0.17
+  DQN-cls        5reps +0.02±0.16 (seed-only ±0.15) | 10reps +0.05±0.17 (seed-only ±0.17, df=4.2)
+  DQN-ce_dp      5reps -0.01±0.16 (seed-only ±0.15) | 10reps -0.04±0.17 (seed-only ±0.17, df=6.5)
+  DQN-plugin     5reps -0.23±0.21 (seed-only ±0.15) | 10reps -0.17±0.18 (seed-only ±0.17, df=8.2)
+  DQN-ce_dp_unb  5reps -0.15±0.16 (seed-only ±0.15) | 10reps -0.19±0.17 (seed-only ±0.17, df=4.7)
+  CE-DP orig 46.24, unbiased 46.39, diff +0.15±0.09 | plug-in orig 46.37, unbiased 46.13, diff -0.24±0.10
+S1_fast_switch
+  DQN 5 reps 47.65±0.38 | 10 reps 47.65±0.40
+  DQN-cls        5reps -0.08±0.37 (seed-only ±0.38) | 10reps -0.03±0.40 (seed-only ±0.40, df=4.3)
+  DQN-ce_dp      5reps +0.16±0.37 (seed-only ±0.38) | 10reps +0.16±0.39 (seed-only ±0.40, df=4.5)
+  DQN-plugin     5reps -0.05±0.37 (seed-only ±0.38) | 10reps -0.01±0.39 (seed-only ±0.40, df=4.5)
+  DQN-ce_dp_unb  5reps -0.09±0.37 (seed-only ±0.38) | 10reps -0.07±0.40 (seed-only ±0.40, df=4.0)
+  CE-DP orig 47.49, unbiased 47.72, diff +0.22±0.07 | plug-in orig 47.66, unbiased 47.58, diff -0.08±0.10
+S2_demand_shock
+  DQN 5 reps 42.73±0.29 | 10 reps 42.86±0.31
+  DQN-cls        5reps +0.33±0.30 (seed-only ±0.29) | 10reps +0.31±0.30 (seed-only ±0.31, df=4.9)
+  DQN-ce_dp      5reps -0.41±0.29 (seed-only ±0.29) | 10reps -0.41±0.30 (seed-only ±0.31, df=4.2)
+  DQN-plugin     5reps -0.22±0.29 (seed-only ±0.29) | 10reps -0.25±0.30 (seed-only ±0.31, df=4.8)
+  DQN-ce_dp_unb  5reps -0.44±0.29 (seed-only ±0.29) | 10reps -0.43±0.30 (seed-only ±0.31, df=4.4)
+  CE-DP orig 43.27, unbiased 43.29, diff +0.02±0.07 | plug-in orig 43.11, unbiased 43.09, diff -0.02±0.15
+S3_service_degr
+  DQN 5 reps 35.10±0.64 | 10 reps 35.10±0.62
+  DQN-cls        5reps -0.13±0.63 (seed-only ±0.64) | 10reps -0.10±0.61 (seed-only ±0.62, df=4.2)
+  DQN-ce_dp      5reps -0.10±0.63 (seed-only ±0.64) | 10reps -0.13±0.61 (seed-only ±0.62, df=4.3)
+  DQN-plugin     5reps +0.86±0.63 (seed-only ±0.64) | 10reps +0.87±0.61 (seed-only ±0.62, df=4.5)
+  DQN-ce_dp_unb  5reps +0.23±0.63 (seed-only ±0.64) | 10reps +0.19±0.61 (seed-only ±0.62, df=4.2)
+  CE-DP orig 35.23, unbiased 34.92, diff -0.31±0.14 | plug-in orig 34.23, unbiased 32.65, diff -1.58±0.09
+S4_server_fail
+  DQN 5 reps 42.01±0.37 | 10 reps 41.98±0.31
+  DQN-cls        5reps -0.05±0.37 (seed-only ±0.37) | 10reps -0.04±0.31 (seed-only ±0.31, df=4.9)
+  DQN-ce_dp      5reps -0.05±0.36 (seed-only ±0.37) | 10reps +0.07±0.31 (seed-only ±0.31, df=5.2)
+  DQN-plugin     5reps +0.32±0.50 (seed-only ±0.37) | 10reps +0.35±0.32 (seed-only ±0.31, df=8.1)
+  DQN-ce_dp_unb  5reps +0.11±0.39 (seed-only ±0.37) | 10reps +0.11±0.31 (seed-only ±0.31, df=6.3)
+  CE-DP orig 41.91, unbiased 41.87, diff -0.04±0.18 | plug-in orig 41.63, unbiased 41.03, diff -0.60±0.20

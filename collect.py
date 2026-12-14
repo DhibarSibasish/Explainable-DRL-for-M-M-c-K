@@ -18,6 +18,22 @@ E7 = json.load(open(f"results/exp7_{REF}.json"))
 D3 = pickle.load(open("results/exp3_dqn.pkl", "rb"))
 N = {}
 LAMS = [2, 3, 4, 5, 6, 7]
+
+
+def crossed_ci(Dm, level=0.95):
+    """Grand mean and 95% half-width of a seeds x replications table of paired differences
+    (crossed random effects, ANOVA estimator, Satterthwaite degrees of freedom)."""
+    from scipy import stats
+    K, R = Dm.shape
+    m = Dm.mean(); a = Dm.mean(1); b = Dm.mean(0)
+    msa = R * ((a - m) ** 2).sum() / (K - 1)
+    msb = K * ((b - m) ** 2).sum() / (R - 1)
+    mse = ((Dm - a[:, None] - b[None, :] + m) ** 2).sum() / ((K - 1) * (R - 1))
+    comb = msa + msb - mse
+    if comb <= 0:
+        comb = max(msa, msb)
+    df = comb ** 2 / (msa ** 2 / (K - 1) + msb ** 2 / (R - 1) + mse ** 2 / ((K - 1) * (R - 1)))
+    return dict(m=float(m), hw=float(stats.t.ppf(0.5 + level / 2, df) * np.sqrt(comb / (K * R))), df=float(df))
 OPT = {l: rvi_dp(l, 1.0, 5, 20, 10.0, 5.0, 1.0)["g"] for l in LAMS}
 
 # --- base: flatness of g(T) near T* ---
@@ -82,7 +98,13 @@ for z in (0, 1):
         thr_ok &= bool(np.all(col[:T] == 1) and np.all(col[T:] == 0))
 N["oracle_threshold_form"] = thr_ok
 # --- extended: scenario table ---
+# Second revision: exp8_round2.py adds replications 5-9 for every DQN seed, so that all
+# controllers in Table 7 share the same ten replications (Panel B is computed there).
 sim = E4["sim"]
+try:
+    sim = sim + [r for r in json.load(open("results/exp8_round2.json"))["new_runs"] if r["policy"].startswith("dqn")]
+except FileNotFoundError:
+    pass
 tab = {}
 for sc in ["S0_train", "S1_fast_switch", "S2_demand_shock", "S3_service_degr", "S4_server_fail"]:
     row = {}
@@ -96,15 +118,15 @@ for sc in ["S0_train", "S1_fast_switch", "S2_demand_shock", "S3_service_degr", "
     sm = np.array(sm)
     row["dqn"] = dict(m=float(sm.mean()), hw=float(2.776 * sm.std(ddof=1) / np.sqrt(len(sm))),
                       min=float(sm.min()), max=float(sm.max()), seeds=sm.tolist())
-    # paired comparisons DQN (seed-mean of reps 0-4) vs controllers on same reps
+    # paired comparisons DQN - controller on common random numbers (Table 7, Panel B):
+    # seeds x common replications, crossed random-effects interval (as in exp8_round2.py)
     for pol in ["cls", "ce_dp", "plugin"]:
-        d = []
+        bs = {r["rep"]: r["g"] for r in sim if r["scen"] == sc and r["policy"] == pol}
+        rows_d = []
         for sd in range(5):
             dq = {r["rep"]: r["g"] for r in sim if r["scen"] == sc and r["policy"] == f"dqn{sd}"}
-            bs = {r["rep"]: r["g"] for r in sim if r["scen"] == sc and r["policy"] == pol}
-            d.append(np.mean([dq[k] - bs[k] for k in dq]))
-        d = np.array(d)
-        row[f"dqn_minus_{pol}"] = dict(m=float(d.mean()), hw=float(2.776 * d.std(ddof=1) / np.sqrt(len(d))))
+            rows_d.append([dq[k] - bs[k] for k in sorted(dq)])
+        row[f"dqn_minus_{pol}"] = crossed_ci(np.array(rows_d))
     row["exact"] = E4["exact"].get(sc, {})
     tab[sc] = row
 N["scen"] = tab
